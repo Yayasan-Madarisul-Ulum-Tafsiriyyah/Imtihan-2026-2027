@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Undangan Haflah & Pentas Seni | RA Madarisul Ulum Tafsiriyyah</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emeraldDark: '#041C16',
+            emeraldCard: '#082921',
+            goldLight: '#F3E5AB',
+            goldPrimary: '#D4AF37',
+            goldDark: '#996515',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .islamic-pattern {
+      background-color: #041C16;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                        radial-gradient(rgba(212, 175, 55, 0.08) 1px, #041C16 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(90deg, #FBBF24 0%, #FFF3B0 50%, #D4AF37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 8s linear infinite;
+    }
+
+    #cover-gate {
+      height: 100vh;
+      height: 100dvh;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
+    }
+
+    #cover-gate.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-arabic {
+      font-size: clamp(1.35rem, 6vw, 2.25rem);
+      line-height: 1.5;
+    }
+
+    .cover-title {
+      font-size: clamp(1.75rem, 7.5vw, 3.25rem);
+      line-height: 1.15;
+    }
+
+    .hero-arabic {
+      font-size: clamp(1.2rem, 5.2vw, 2rem);
+      line-height: 1.5;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 7vw, 3rem);
+      line-height: 1.18;
+    }
+  </style>
+</head>
+<body id="main-body" class="islamic-pattern text-stone-100 min-h-screen overflow-hidden selection:bg-goldPrimary selection:text-emeraldDark">
+
+  <!-- GANTI_AUDIO_MP3: Masukkan path file musik latar (misal: ../assets/musik-ra.mp3) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="../assets/musik-ra.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ==================== 1. GERBANG SAMPUL (COVER OVERLAY) ==================== -->
+  <section id="cover-gate" class="fixed inset-0 z-50 islamic-pattern flex flex-col justify-between items-center text-center px-5 py-6 sm:py-10 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-emeraldDark/60 via-transparent to-emeraldDark/90 pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[450px] h-[320px] sm:h-[450px] bg-amber-400/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+    <!-- Bagian Atas Sampul -->
+    <div class="relative z-10 w-full max-w-md pt-2">
+      <p class="font-arabic cover-arabic text-amber-300 mb-2">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+      </p>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-200 text-[10px] sm:text-xs font-semibold tracking-widest uppercase">
+        <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i>
+        <span>Undangan Haflah & Pentas Seni</span>
+      </div>
+    </div>
+
+    <!-- Bagian Tengah Sampul -->
+    <div class="relative z-10 w-full max-w-md my-auto py-3">
+      <h1 class="font-serif cover-title font-bold text-white mb-2">
+        RA Madarisul Ulum <span class="text-gold-gradient italic block sm:inline">Tafsiriyyah</span>
+      </h1>
+      <p class="text-[11px] sm:text-xs text-emerald-200/80 tracking-wide">
+        Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah
+      </p>
+    </div>
+
+    <!-- Bagian Bawah Sampul (Tombol Buka Undangan) -->
+    <div class="relative z-10 w-full max-w-xs pb-2">
+      <button onclick="openInvitation()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-110 active:scale-95 text-emeraldDark font-bold text-sm shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 transition-all">
+        <i data-lucide="mail-open" class="w-4 h-4"></i>
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== TOMBOL MUSIK MELAYANG ==================== -->
+  <button id="music-toggle" onclick="toggleMusic()" aria-label="Putar atau Jeda Musik" class="fixed bottom-20 sm:bottom-6 right-4 z-40 w-10 h-10 rounded-full bg-emeraldCard/95 border border-amber-400/50 text-amber-300 shadow-lg flex items-center justify-center backdrop-blur-md hover:scale-105 transition-transform">
+    <i id="music-icon" data-lucide="disc-3" class="w-5 h-5 animate-spin-slow"></i>
+  </button>
+
+  <!-- ==================== NAVBAR ATAS ==================== -->
+  <header class="sticky top-0 z-30 border-b border-goldPrimary/15 bg-emeraldDark/85 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-200 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 transition-colors">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Portal Utama</span>
+      </a>
+      <div class="text-right">
+        <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block">Jenjang 01 • RA</span>
+        <span class="text-[10px] text-stone-300/80 block">Karang Iyuh, Rajapolah</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
+  <main class="max-w-3xl mx-auto px-4 pt-8 pb-24 space-y-10 relative z-10">
+
+    <!-- 2. HERO & MUQADDIMAH -->
+    <section class="text-center bg-emeraldCard/80 border border-amber-400/25 rounded-3xl p-6 sm:p-9 shadow-2xl backdrop-blur-sm">
+      <p class="font-arabic hero-arabic text-amber-300 mb-3 whitespace-nowrap">
+        السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+      </p>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-[11px] font-medium mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span>Imtihan, Pentas Seni & Pelepasan</span>
+      </div>
+
+      <h2 class="font-serif hero-title font-bold text-white mb-4">
+        Ceria Bersama Meraih <span class="text-gold-gradient italic">Bintang Qur'ani</span>
+      </h2>
+
+      <p class="text-xs sm:text-sm text-stone-300/90 leading-relaxed max-w-xl mx-auto">
+        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu Orang Tua/Wali Murid beserta segenap warga untuk hadir dan memberikan doa restu pada acara <strong class="text-amber-200">Haflah Akhirussanah & Pentas Seni RA Madarisul Ulum Tafsiriyyah</strong>.
+      </p>
+    </section>
+
+    <!-- 3. HITUNG MUNDUR & WAKTU PELAKSANAAN -->
+    <section id="jadwal" class="scroll-mt-16 bg-emeraldCard/85 border border-goldPrimary/25 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="text-center mb-6">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Menuju Hari Bahagia</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Waktu & Tempat Acara</h3>
+      </div>
+
+      <!-- GANTI_TANGGAL_COUNTDOWN: Format YYYY-MM-DDTHH:MM:SS -->
+      <div id="countdown-box" data-target="2027-06-20T07:00:00" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-6">
+        <div class="bg-emeraldDark/90 border border-amber-400/30 rounded-2xl py-3 px-2 text-center">
+          <span id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Hari</span>
+        </div>
+        <div class="bg-emeraldDark/90 border border-amber-400/30 rounded-2xl py-3 px-2 text-center">
+          <span id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Jam</span>
+        </div>
+        <div class="bg-emeraldDark/90 border border-amber-400/30 rounded-2xl py-3 px-2 text-center">
+          <span id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Menit</span>
+        </div>
+        <div class="bg-emeraldDark/90 border border-amber-400/30 rounded-2xl py-3 px-2 text-center">
+          <span id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Detik</span>
+        </div>
+      </div>
+
+      <!-- Kartu Detail Hari & Jam -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+        <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold block">Hari & Tanggal</span>
+            <!-- GANTI_TANGGAL_TEKS -->
+            <p class="text-sm sm:text-base font-bold text-white mt-0.5">Ahad, 20 Juni 2027</p>
+            <p class="text-xs text-stone-400 mt-0.5">Menjelang Libur Akhir Semester 2</p>
+          </div>
+        </div>
+
+        <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold block">Sesi Pagi (Khusus RA)</span>
+            <p class="text-sm sm:text-base font-bold text-white mt-0.5">07.00 WIB – Selesai</p>
+            <p class="text-xs text-stone-400 mt-0.5">Dilanjut sesi malam ba'da Isya (19.30 WIB)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Simpan Kalender -->
+      <button onclick="downloadCalendar()" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-400/30 text-amber-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+        <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-400"></i>
+        <span>Simpan Jadwal ke Kalender HP</span>
+      </button>
+    </section>
+
+    <!-- 4. RUNDOWN ACARA SESI PAGI RA -->
+    <section class="bg-emeraldCard/85 border border-goldPrimary/25 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Susunan Kegiatan</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">Rangkaian Pentas Pagi</h3>
+        </div>
+        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+          07.00 WIB
+        </span>
+      </div>
+
+      <!-- GANTI_RUNDOWN_PAGI -->
+      <div class="space-y-3.5 relative before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-amber-400/25">
+        <div class="relative pl-10">
+          <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-amber-400 border-4 border-emeraldDark"></span>
+          <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-amber-300">07.00 – 07.30 WIB</span>
+            <h4 class="text-sm font-bold text-white mt-0.5">Pembukaan & Pembacaan Ayat Suci Al-Qur'an</h4>
+            <p class="text-xs text-stone-400 mt-1">Sambutan Kepala RA Madarisul Ulum Tafsiriyyah & Yayasan.</p>
+          </div>
+        </div>
+
+        <div class="relative pl-10">
+          <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-amber-400 border-4 border-emeraldDark"></span>
+          <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-amber-300">07.30 – 09.30 WIB</span>
+            <h4 class="text-sm font-bold text-white mt-0.5">Pentas Kreasi & Hafalan Surat Pendek</h4>
+            <p class="text-xs text-stone-400 mt-1">Penampilan doa harian, hadits pilihan, tari islami, dan kreasi seni santri cilik RA.</p>
+          </div>
+        </div>
+
+        <div class="relative pl-10">
+          <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-amber-400 border-4 border-emeraldDark"></span>
+          <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-amber-300">09.30 – 10.30 WIB</span>
+            <h4 class="text-sm font-bold text-white mt-0.5">Prosesi Pelepasan & Apresiasi Santri Berprestasi</h4>
+            <p class="text-xs text-stone-400 mt-1">Pengalungan medali, pembagian piala penghargaan, dan sesi foto bersama orang tua.</p>
+          </div>
+        </div>
+
+        <div class="relative pl-10">
+          <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-4 border-emeraldDark"></span>
+          <div class="bg-emeraldDark/70 border border-white/10 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-emerald-300">10.30 WIB – Selesai</span>
+            <h4 class="text-sm font-bold text-white mt-0.5">Doa Penutup & Ramah Tamah</h4>
+            <p class="text-xs text-stone-400 mt-1">Dilanjutkan persiapan panggung untuk kemeriahan acara malam hari pukul 19.30 WIB.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERI DOKUMENTASI -->
+    <section id="galeri" class="scroll-mt-16 bg-emeraldCard/85 border border-goldPrimary/25 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="text-center mb-6">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Momen Keceriaan</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Galeri Kegiatan RA</h3>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <!-- GANTI_FOTO_1 -->
+        <div class="group relative aspect-square rounded-2xl overflow-hidden border border-white/15 bg-emeraldDark">
+          <img src="../assets/ra-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80'" alt="Pentas Seni RA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+            <p class="text-[11px] font-semibold text-amber-200">Pentas Kreasi Seni</p>
+          </div>
+        </div>
+
+        <!-- GANTI_FOTO_2 -->
+        <div class="group relative aspect-square rounded-2xl overflow-hidden border border-white/15 bg-emeraldDark">
+          <img src="../assets/ra-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80'" alt="Hafalan Surat Pendek" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+            <p class="text-[11px] font-semibold text-amber-200">Hafalan Juz 'Amma</p>
+          </div>
+        </div>
+
+        <!-- GANTI_FOTO_3 -->
+        <div class="group relative aspect-square rounded-2xl overflow-hidden border border-white/15 bg-emeraldDark">
+          <img src="../assets/ra-3.jpg" onerror="this.src='https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=600&q=80'" alt="Pembagian Piala" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+            <p class="text-[11px] font-semibold text-amber-200">Apresiasi Prestasi</p>
+          </div>
+        </div>
+
+        <!-- GANTI_FOTO_4 -->
+        <div class="group relative aspect-square rounded-2xl overflow-hidden border border-white/15 bg-emeraldDark">
+          <img src="../assets/ra-4.jpg" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'" alt="Wisuda Cilik RA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+            <p class="text-[11px] font-semibold text-amber-200">Pelepasan Angkatan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PETA LOKASI ACARA -->
+    <section id="lokasi" class="scroll-mt-16 bg-emeraldCard/85 border border-goldPrimary/25 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="text-center mb-5">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Petunjuk Arah</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Lokasi Panggung Acara</h3>
+        <p class="text-xs text-stone-300 mt-1.5">
+          Halaman Yayasan Madarisul Ulum Tafsiriyyah • Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya
+        </p>
+      </div>
+
+      <!-- GANTI_EMBED_GMAPS -->
+      <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-amber-400/30 mb-4 bg-emeraldDark">
+        <iframe
+          src="https://www.google.com/maps?q=Rajamandala,+Rajapolah,+Tasikmalaya&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- GANTI_LINK_GMAPS -->
+      <a href="https://maps.google.com/?q=Rajamandala,+Rajapolah,+Tasikmalaya" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-emeraldDark font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all">
+        <i data-lucide="navigation" class="w-4 h-4"></i>
+        <span>Buka Petunjuk Arah di Google Maps</span>
+      </a>
+    </section>
+
+    <!-- 7. PENUTUP & BAGIKAN UNIVERSAL KE WHATSAPP -->
+    <section id="penutup" class="scroll-mt-16 bg-emeraldCard/85 border border-goldPrimary/25 rounded-3xl p-6 sm:p-8 shadow-xl text-center">
+      <p class="text-xs sm:text-sm text-stone-300/90 leading-relaxed max-w-xl mx-auto mb-4">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memeriahkan acara serta memberikan doa restu bagi putra-putri RA Madarisul Ulum Tafsiriyyah.
+      </p>
+
+      <p class="font-arabic text-xl sm:text-2xl text-amber-300 mb-6 whitespace-nowrap">
+        وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+      </p>
+
+      <div class="border-t border-white/10 pt-5 flex flex-col items-center gap-3">
+        <span class="text-[11px] uppercase tracking-widest text-stone-400">Keluarga Besar & Panitia Haflah</span>
+        <strong class="font-serif text-xl sm:text-2xl text-goldLight">RA Madarisul Ulum Tafsiriyyah</strong>
+
+        <!-- Ikon Bagikan WA Universal (Tanpa Tulisan) -->
+        <button onclick="shareToWhatsApp()" aria-label="Bagikan ke WhatsApp" title="Bagikan ke WhatsApp" class="mt-2 w-12 h-12 rounded-full bg-[#25D366] hover:brightness-110 active:scale-95 text-emeraldDark shadow-lg shadow-[#25D366]/25 flex items-center justify-center transition-all">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR (KHUSUS HP) ==================== -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-emeraldDark/95 border-t border-goldPrimary/25 backdrop-blur-md px-2 py-2">
+    <div class="grid grid-cols-4 gap-1 text-center">
+      <a href="#jadwal" class="flex flex-col items-center justify-center py-1 text-stone-300 hover:text-amber-300 transition-colors">
+        <i data-lucide="calendar" class="w-4 h-4 mb-0.5 text-amber-400"></i>
+        <span class="text-[10px] font-medium">Jadwal</span>
+      </a>
+      <a href="#galeri" class="flex flex-col items-center justify-center py-1 text-stone-300 hover:text-amber-300 transition-colors">
+        <i data-lucide="image" class="w-4 h-4 mb-0.5 text-amber-400"></i>
+        <span class="text-[10px] font-medium">Galeri</span>
+      </a>
+      <a href="#lokasi" class="flex flex-col items-center justify-center py-1 text-stone-300 hover:text-amber-300 transition-colors">
+        <i data-lucide="map-pin" class="w-4 h-4 mb-0.5 text-amber-400"></i>
+        <span class="text-[10px] font-medium">Lokasi</span>
+      </a>
+      <button onclick="shareToWhatsApp()" aria-label="Bagikan ke WhatsApp" class="flex flex-col items-center justify-center py-1 text-emerald-300 hover:text-emerald-200 transition-colors">
+        <svg class="w-4 h-4 mb-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+        <span class="text-[10px] font-medium">Bagikan</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    lucide.createIcons();
+
+    const bgMusic = document.getElementById('bg-music');
+    const musicIcon = document.getElementById('music-icon');
+    let isPlaying = false;
+
+    function openInvitation() {
+      const cover = document.getElementById('cover-gate');
+      const body = document.getElementById('main-body');
+      cover.classList.add('opened');
+      body.classList.remove('overflow-hidden');
+
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.classList.add('animate-spin-slow');
+      }).catch(() => {
+        isPlaying = false;
+        musicIcon.classList.remove('animate-spin-slow');
+      });
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 55,
+          spread: 65,
+          origin: { y: 0.6 },
+          colors: ['#FBBF24', '#D4AF37', '#34D399', '#FFF3B0']
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.classList.remove('animate-spin-slow');
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicIcon.classList.add('animate-spin-slow');
+      }
+    }
+
+    // Countdown Timer
+    const cdBox = document.getElementById('countdown-box');
+    const targetDate = new Date(cdBox.getAttribute('data-target')).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Simpan ke Kalender (.ics)
+    function downloadCalendar() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//RA Madarisul Ulum Tafsiriyyah//Undangan Haflah//ID',
+        'BEGIN:VEVENT',
+        'DTSTART:20270620T000000Z',
+        'DTEND:20270620T040000Z',
+        'SUMMARY:Haflah Akhirussanah & Pentas Seni - RA Madarisul Ulum Tafsiriyyah',
+        'DESCRIPTION:Sesi Pagi Pentas Kreasi Seni & Pelepasan RA Madarisul Ulum Tafsiriyyah, Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah.',
+        'LOCATION:Yayasan Madarisul Ulum Tafsiriyyah, Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Haflah-RA-Madarisul-Ulum-Tafsiriyyah.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Bagikan Universal ke WhatsApp
+    function shareToWhatsApp() {
+      const pageUrl = window.location.href.split('#')[0];
+      const text = `Assalamu'alaikum Wr. Wb.\n\nMengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara *Imtihan atau Pentas Seni RA Madarisul Ulum Tafsiriyyah* (Kp. Karang Iyuh, Rajamandala, Rajapolah).\n\nInfo lengkap jadwal & lokasi acara:\n${pageUrl}\n\nWassalamu'alaikum Wr. Wb.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Haflah Kubro & Malam Kreasi Santri | Santri & Santriyyah YAMUT</title>
+
+  <!-- Google Fonts: Royal Serif, Modern Sans & Kaligrafi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            royalObsidian: '#031214',
+            royalDeep: '#051E1B',
+            royalCard: '#082924',
+            goldChampagne: '#F7E7B4',
+            goldRoyal: '#D4AF37',
+            goldBronze: '#9A721A',
+            emeraldGlow: '#10B981',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 4s linear infinite',
+            'spin-slow': 'spin 9s linear infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: 0.45, transform: 'scale(1)' },
+              '50%': { opacity: 0.85, transform: 'scale(1.06)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pola Geometris Islami Royal */
+    .royal-pattern {
+      background-color: #031214;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.08) 1px, #031214 1px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px;
+    }
+
+    /* Gradien Emas Megah */
+    .text-royal-gold {
+      background: linear-gradient(90deg, #C59B27 0%, #FFF4C2 45%, #E5C158 75%, #C59B27 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+
+    /* Bingkai Kaca Mewah */
+    .glass-royal {
+      background: linear-gradient(145deg, rgba(8, 41, 36, 0.88), rgba(4, 22, 22, 0.94));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(247, 231, 180, 0.15);
+    }
+
+    /* Efek Spotlight Kartu */
+    .spotlight-box {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .spotlight-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(212, 175, 55, 0.18),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-box:hover::before {
+      opacity: 1;
+    }
+    .spotlight-box:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+      transform: translateY(-4px);
+    }
+
+    /* Cover Overlay Fullscreen Aman di HP Kecil (100dvh) */
+    #cover-overlay {
+      height: 100dvh;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+    #cover-overlay.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animasi Reveal saat Scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar Kustom */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #031214;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A4D43;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body id="main-body" class="royal-pattern text-stone-100 min-h-screen overflow-hidden selection:bg-goldRoyal selection:text-royalObsidian">
+
+  <!-- GANTI_AUDIO_MP3: Masukkan path file musik latar epik/nasyid/sholawat (misal: ../assets/musik-santri.mp3) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="../assets/musik-santri.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- =========================================================
+       1. GERBANG SAMPUL PEMBUKA (COVER OVERLAY - 100dvh RESPONSIVE)
+  ========================================================== -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 royal-pattern flex flex-col items-center justify-between px-5 py-6 sm:py-10 text-center overflow-hidden">
+    <!-- Cahaya Ambient Emas & Emerald -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[540px] h-[320px] sm:h-[540px] bg-goldRoyal/15 blur-[110px] rounded-full pointer-events-none animate-pulse-glow"></div>
+    <div class="absolute bottom-0 right-0 w-[260px] h-[260px] bg-emeraldGlow/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+    <!-- Ornamen Bingkai Sudut Halus -->
+    <div class="w-full max-w-md flex items-center justify-between text-goldRoyal/50 text-xs tracking-[0.25em] uppercase pt-1">
+      <span>✦ 1447 H</span>
+      <span>YAMUT • KARANG IYUH</span>
+      <span>2026 ✦</span>
+    </div>
+
+    <!-- Konten Tengah Sampul -->
+    <div class="max-w-lg w-full my-auto flex flex-col items-center justify-center relative z-10 px-2">
+      <!-- Emblem Mahkota / Bintang Octagram Islami -->
+      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-goldRoyal/50 bg-goldRoyal/10 flex items-center justify-center text-goldChampagne mb-3 sm:mb-4 shadow-lg shadow-goldRoyal/20 animate-float">
+        <i data-lucide="moon-star" class="w-7 h-7 sm:w-8 sm:h-8 text-goldRoyal"></i>
+      </div>
+
+      <p class="font-arabic text-2xl sm:text-3xl text-goldRoyal mb-2">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+      </p>
+
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-goldRoyal/40 bg-goldRoyal/10 text-goldChampagne text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] mb-3 sm:mb-4">
+        <i data-lucide="sparkles" class="w-3 h-3 text-goldRoyal"></i>
+        <span>Haflah Kubro & Malam Kreasi</span>
+      </div>
+
+      <h1 class="font-serif font-bold text-white leading-[1.12] mb-2 sm:mb-3" style="font-size: clamp(1.85rem, 6.2vw, 3.25rem);">
+        Santri & Santriyyah <span class="text-royal-gold italic block sm:inline">YAMUT</span>
+      </h1>
+
+      <p class="text-xs sm:text-sm text-emerald-200/80 font-medium tracking-wide mb-2">
+        Yayasan Madarisul Ulum Tafsiriyyah
+      </p>
+
+      <p class="text-[11px] sm:text-xs text-stone-400 max-w-sm leading-relaxed">
+        Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya
+      </p>
+    </div>
+
+    <!-- Tombol Buka Undangan (Selalu Terlihat Utuh di Layar HP Kecil) -->
+    <div class="w-full max-w-xs sm:max-w-sm relative z-10 pb-2">
+      <button onclick="openInvitation()" class="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-gradient-to-r from-goldBronze via-goldRoyal to-goldChampagne hover:brightness-110 active:scale-[0.98] text-royalObsidian font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-goldRoyal/30 transition-all cursor-pointer">
+        <i data-lucide="mail-open" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span>Buka Undangan</span>
+      </button>
+      <p class="text-[10px] text-stone-400/80 mt-2 tracking-wider uppercase">
+        Ketuk untuk masuk & memutar audio latar
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HEADER STICKY & NAVIGASI ATAS
+  ========================================================== -->
+  <header class="sticky top-0 z-40 border-b border-goldRoyal/20 bg-royalObsidian/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-goldChampagne hover:text-goldRoyal bg-white/5 hover:bg-white/10 border border-goldRoyal/25 px-3 py-1.5 rounded-lg transition-colors">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Portal Utama</span>
+      </a>
+
+      <div class="text-right">
+        <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-goldRoyal">
+          JENJANG 03 • SANTRI YAMUT
+        </span>
+        <span class="block text-[10px] text-stone-400">
+          <span class="sm:hidden">Karang Iyuh</span>
+          <span class="hidden sm:inline">Rajapolah, Tasikmalaya</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. TOMBOL MUSIK MELAYANG (AMAN DI ATAS BOTTOM BAR HP)
+  ========================================================== -->
+  <button id="music-toggle" onclick="toggleMusic()" aria-label="Putar atau Jeda Musik" class="fixed bottom-20 sm:bottom-7 right-4 sm:right-7 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-royalCard border border-goldRoyal/60 text-goldRoyal shadow-xl shadow-black/60 flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+    <i id="music-icon" data-lucide="disc-3" class="w-5 h-5 sm:w-6 sm:h-6 animate-spin-slow"></i>
+  </button>
+
+  <!-- =========================================================
+       4. KONTEN UTAMA UNDANGAN
+  ========================================================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-28 sm:pb-20 relative z-10 space-y-12 sm:space-y-16">
+
+    <!-- HERO PEMBUKA -->
+    <section class="text-center max-w-3xl mx-auto reveal-up">
+      <p class="font-arabic text-2xl sm:text-3xl md:text-4xl text-goldRoyal mb-3 leading-relaxed">
+        اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ
+      </p>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-goldRoyal/30 bg-goldRoyal/10 text-goldChampagne text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-4">
+        <i data-lucide="flame" class="w-3.5 h-3.5 text-goldRoyal"></i>
+        <span>Puncak Haflah Akhirussanah & Samen</span>
+      </div>
+
+      <h2 class="font-serif font-bold text-white leading-tight mb-4" style="font-size: clamp(2rem, 5.5vw, 3.5rem);">
+        Harmoni Ilmu, Akhlak & <span class="text-royal-gold italic">Syiar Santri</span>
+      </h2>
+
+      <p class="text-stone-300/90 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
+        Dengan memohon rahmat serta ridho Allah SWT, kami keluarga besar <strong class="text-goldChampagne font-semibold">Santri & Santriyyah Yayasan Madarisul Ulum Tafsiriyyah (YAMUT)</strong> mengundang Bapak/Ibu, para alumni, serta segenap warga untuk hadir memeriahkan puncak malam Haflah Akhirussanah & Samen.
+      </p>
+    </section>
+
+    <!-- COUNTDOWN & KARTU WAKTU PELAKSANAAN -->
+    <section class="reveal-up">
+      <div class="glass-royal rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-56 h-56 bg-goldRoyal/10 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div class="text-center mb-6">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-goldRoyal font-semibold block mb-1">Menuju Malam Puncak</span>
+          <!-- GANTI_TANGGAL_TEKS: Sesuaikan hari & tanggal pelaksanaan di bulan Juni -->
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Sabtu Malam Minggu, Juni 2026</h3>
+          <p class="text-xs sm:text-sm text-emerald-300/90 mt-1">Pukul 19.30 WIB (Ba'da Isya) s.d. Selesai</p>
+        </div>
+
+        <!-- GANTI_TANGGAL_COUNTDOWN: Format YYYY-MM-DDTHH:MM:SS (misal: 2026-06-20T19:30:00) -->
+        <div id="countdown-box" data-target="2026-06-20T19:30:00" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto mb-6">
+          <div class="bg-royalObsidian/90 border border-goldRoyal/30 rounded-2xl py-3 sm:py-4 px-2 text-center">
+            <span id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-goldChampagne block leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-stone-400 mt-1.5 block">Hari</span>
+          </div>
+          <div class="bg-royalObsidian/90 border border-goldRoyal/30 rounded-2xl py-3 sm:py-4 px-2 text-center">
+            <span id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-goldChampagne block leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-stone-400 mt-1.5 block">Jam</span>
+          </div>
+          <div class="bg-royalObsidian/90 border border-goldRoyal/30 rounded-2xl py-3 sm:py-4 px-2 text-center">
+            <span id="cd-mins" class="font-serif text-2xl sm:text-4xl font-bold text-goldChampagne block leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-stone-400 mt-1.5 block">Menit</span>
+          </div>
+          <div class="bg-royalObsidian/90 border border-goldRoyal/30 rounded-2xl py-3 sm:py-4 px-2 text-center">
+            <span id="cd-secs" class="font-serif text-2xl sm:text-4xl font-bold text-goldRoyal block leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-stone-400 mt-1.5 block">Detik</span>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan Kalender -->
+        <div class="flex justify-center">
+          <button onclick="downloadICS()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-goldRoyal/15 hover:bg-goldRoyal/25 border border-goldRoyal/45 text-goldChampagne text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            <i data-lucide="calendar-plus" class="w-4 h-4 text-goldRoyal"></i>
+            <span>Simpan Pengingat ke Kalender HP</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOROTAN PENAMPILAN & KREASI SANTRI (HIGHLIGHT GRID) -->
+    <section id="sorotan" class="reveal-up">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-goldRoyal font-semibold">Sajian Malam Puncak</span>
+        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">Kreasi & Syiar Santri YAMUT</h3>
+        <p class="text-xs sm:text-sm text-stone-400 mt-2">Rangkaian persembahan khusus santri & santriyyah dalam menyemarakkan malam Haflah.</p>
+      </div>
+
+      <!-- GANTI_SOROTAN_ACARA: Ubah judul atau deskripsi penampilan santri sesuai jadwal terbaru -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="spotlight-box glass-royal rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-goldRoyal/15 border border-goldRoyal/35 flex items-center justify-center text-goldRoyal mb-4">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-goldChampagne mb-1.5">Khotmil Qur'an & Kitab</h4>
+          <p class="text-xs text-stone-300/85 leading-relaxed">Prosesi khidmat pembacaan ayat suci Al-Qur'an, nadhoman, serta ujian terbuka hafalan santri.</p>
+        </div>
+
+        <div class="spotlight-box glass-royal rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-emeraldGlow/15 border border-emeraldGlow/35 flex items-center justify-center text-emerald-300 mb-4">
+            <i data-lucide="music" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-white mb-1.5">Mahallul Qiyam & Hadroh</h4>
+          <p class="text-xs text-stone-300/85 leading-relaxed">Lantunan sholawat bersama tim hadroh YAMUT menggetarkan suasana malam penuh cinta Rasul.</p>
+        </div>
+
+        <div class="spotlight-box glass-royal rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 mb-4">
+            <i data-lucide="mic-2" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-white mb-1.5">Mars Santri & Pidato</h4>
+          <p class="text-xs text-stone-300/85 leading-relaxed">Orasi dakwah multi-bahasa serta lantunan Mars Santri YAMUT dengan penuh semangat kebersamaan.</p>
+        </div>
+
+        <div class="spotlight-box glass-royal rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-goldRoyal/15 border border-goldRoyal/35 flex items-center justify-center text-goldRoyal mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-goldChampagne mb-1.5">Drama & Kreasi Seni</h4>
+          <p class="text-xs text-stone-300/85 leading-relaxed">Penampilan teatrikal islami, puisi berantai, dan kreasi seni santri yang dinanti seluruh warga.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNDOWN / SUSUNAN ACARA MALAM -->
+    <section id="jadwal" class="reveal-up">
+      <div class="glass-royal rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-goldRoyal/20 pb-5 mb-6">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-goldRoyal font-semibold">Susunan Kegiatan</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Rundown Malam Haflah</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-goldRoyal/15 border border-goldRoyal/35 text-goldChampagne text-xs font-medium self-start sm:self-auto">
+            <i data-lucide="moon" class="w-3.5 h-3.5 text-goldRoyal"></i>
+            <span>19.30 WIB – Selesai</span>
+          </span>
+        </div>
+
+        <!-- GANTI_RUNDOWN_MALAM: Edit jam dan rincian mata acara malam santri -->
+        <div class="space-y-4">
+          <div class="flex gap-3.5 sm:gap-5 items-start p-3.5 rounded-2xl bg-royalObsidian/70 border border-white/5 hover:border-goldRoyal/30 transition-colors">
+            <div class="px-2.5 py-1.5 rounded-xl bg-goldRoyal/15 border border-goldRoyal/35 text-goldChampagne text-xs font-bold shrink-0 text-center min-w-[78px]">
+              19.30 WIB
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-white">Pra-Acara & Gema Sholawat Hadroh</h4>
+              <p class="text-xs text-stone-400 mt-0.5">Penyambutan hadirin oleh grup hadroh Santri & Santriyyah YAMUT.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 sm:gap-5 items-start p-3.5 rounded-2xl bg-royalObsidian/70 border border-white/5 hover:border-goldRoyal/30 transition-colors">
+            <div class="px-2.5 py-1.5 rounded-xl bg-goldRoyal/15 border border-goldRoyal/35 text-goldChampagne text-xs font-bold shrink-0 text-center min-w-[78px]">
+              20.00 WIB
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-white">Pembukaan, Pembacaan Ayat Suci & Mars Santri</h4>
+              <p class="text-xs text-stone-400 mt-0.5">Dilanjutkan sambutan Pimpinan Yayasan Madarisul Ulum Tafsiriyyah & Tokoh Masyarakat.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 sm:gap-5 items-start p-3.5 rounded-2xl bg-royalObsidian/70 border border-white/5 hover:border-goldRoyal/30 transition-colors">
+            <div class="px-2.5 py-1.5 rounded-xl bg-goldRoyal/15 border border-goldRoyal/35 text-goldChampagne text-xs font-bold shrink-0 text-center min-w-[78px]">
+              20.45 WIB
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-white">Prosesi Khotmil & Mahallul Qiyam</h4>
+              <p class="text-xs text-stone-400 mt-0.5">Momen sakral doa khotmil dan pembacaan Maulid Al-Barzanji bersama.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 sm:gap-5 items-start p-3.5 rounded-2xl bg-royalObsidian/70 border border-white/5 hover:border-goldRoyal/30 transition-colors">
+            <div class="px-2.5 py-1.5 rounded-xl bg-emeraldGlow/15 border border-emeraldGlow/35 text-emerald-300 text-xs font-bold shrink-0 text-center min-w-[78px]">
+              21.30 WIB
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-white">Panggung Kreasi Santri & MDTU Kelas Atas</h4>
+              <p class="text-xs text-stone-400 mt-0.5">Penampilan nadhoman, drama islami, pidato, dan kreasi seni santri kalong hingga penutup doa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI DOKUMENTASI KENANGAN -->
+    <section id="galeri" class="reveal-up">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-goldRoyal font-semibold">Dokumentasi Kegiatan</span>
+        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">Jejak Kebersamaan Santri</h3>
+        <p class="text-xs sm:text-sm text-stone-400 mt-2">Ketuk foto untuk memperbesar dokumentasi kegiatan Santri & Santriyyah YAMUT.</p>
+      </div>
+
+      <!-- GANTI_FOTO_1 s.d. GANTI_FOTO_4: Simpan foto di folder assets/ lalu sesuaikan nama filenya -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <button onclick="openLightbox('../assets/santri-1.jpg', 'Mahallul Qiyam & Sholawat Bersama')" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-goldRoyal/30 bg-royalCard text-left cursor-pointer">
+          <img src="../assets/santri-1.jpg" alt="Dokumentasi Santri 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-royalCard to-royalObsidian">
+            <i data-lucide="image" class="w-7 h-7 text-goldRoyal/60 mb-2"></i>
+            <span class="text-[11px] text-goldChampagne font-medium">Foto Dokumentasi 1</span>
+            <span class="text-[10px] text-stone-400 mt-0.5">assets/santri-1.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+            <span class="text-[11px] sm:text-xs font-medium text-goldChampagne block">Mahallul Qiyam</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('../assets/santri-2.jpg', 'Mars Santri & Paduan Suara YAMUT')" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-goldRoyal/30 bg-royalCard text-left cursor-pointer">
+          <img src="../assets/santri-2.jpg" alt="Dokumentasi Santri 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-royalCard to-royalObsidian">
+            <i data-lucide="image" class="w-7 h-7 text-goldRoyal/60 mb-2"></i>
+            <span class="text-[11px] text-goldChampagne font-medium">Foto Dokumentasi 2</span>
+            <span class="text-[10px] text-stone-400 mt-0.5">assets/santri-2.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+            <span class="text-[11px] sm:text-xs font-medium text-goldChampagne block">Mars Santri YAMUT</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('../assets/santri-3.jpg', 'Malam Kreasi & Pentas Seni Santri')" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-goldRoyal/30 bg-royalCard text-left cursor-pointer">
+          <img src="../assets/santri-3.jpg" alt="Dokumentasi Santri 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-royalCard to-royalObsidian">
+            <i data-lucide="image" class="w-7 h-7 text-goldRoyal/60 mb-2"></i>
+            <span class="text-[11px] text-goldChampagne font-medium">Foto Dokumentasi 3</span>
+            <span class="text-[10px] text-stone-400 mt-0.5">assets/santri-3.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+            <span class="text-[11px] sm:text-xs font-medium text-goldChampagne block">Kreasi Seni Malam</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox('../assets/santri-4.jpg', 'Kebersamaan Santri & Santriyyah YAMUT')" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-goldRoyal/30 bg-royalCard text-left cursor-pointer">
+          <img src="../assets/santri-4.jpg" alt="Dokumentasi Santri 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-royalCard to-royalObsidian">
+            <i data-lucide="image" class="w-7 h-7 text-goldRoyal/60 mb-2"></i>
+            <span class="text-[11px] text-goldChampagne font-medium">Foto Dokumentasi 4</span>
+            <span class="text-[10px] text-stone-400 mt-0.5">assets/santri-4.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+            <span class="text-[11px] sm:text-xs font-medium text-goldChampagne block">Keluarga Besar YAMUT</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- LOKASI ACARA & PETA GOOGLE MAPS -->
+    <section id="lokasi" class="reveal-up">
+      <div class="glass-royal rounded-3xl p-5 sm:p-8">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-goldRoyal font-semibold">Penunjuk Arah</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Lokasi Panggung & Yayasan</h3>
+          <p class="text-xs sm:text-sm text-stone-300 mt-2">
+            Halaman Yayasan Madarisul Ulum Tafsiriyyah (YAMUT)<br>
+            <span class="text-stone-400">Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya</span>
+          </p>
+        </div>
+
+        <!-- GANTI_EMBED_GMAPS: Ganti src iframe jika memiliki titik koordinat spesifik panggung/yayasan -->
+        <div class="rounded-2xl overflow-hidden border border-goldRoyal/35 aspect-[16/10] sm:aspect-[21/9] bg-royalObsidian mb-5">
+          <iframe
+            src="https://maps.google.com/maps?q=Rajamandala,%20Rajapolah,%20Tasikmalaya&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Peta Lokasi Yayasan Madarisul Ulum Tafsiriyyah">
+          </iframe>
+        </div>
+
+        <!-- GANTI_LINK_GMAPS: Masukkan link share Google Maps langsung -->
+        <div class="flex justify-center">
+          <a href="https://maps.google.com/?q=Rajamandala,+Rajapolah,+Tasikmalaya" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-goldBronze via-goldRoyal to-goldChampagne text-royalObsidian font-bold text-xs sm:text-sm shadow-lg shadow-goldRoyal/25 hover:brightness-110 transition-all">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            <span>Buka Petunjuk Arah di Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP & BAGIKAN WHATSAPP UNIVERSAL (IKON SAJA) -->
+    <section class="text-center max-w-2xl mx-auto pt-4 reveal-up">
+      <div class="glass-royal rounded-3xl p-6 sm:p-9">
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu serta memeriahkan malam Haflah Akhirussanah & Samen ini.
+        </p>
+
+        <p class="font-arabic text-xl sm:text-2xl text-goldRoyal mb-5">
+          وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ
+        </p>
+
+        <div class="border-t border-goldRoyal/20 pt-5">
+          <p class="text-xs uppercase tracking-widest text-goldChampagne font-semibold mb-1">Hormat Kami,</p>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-white mb-5">
+            Keluarga Besar Santri & Santriyyah YAMUT
+          </p>
+
+          <!-- Tombol Bagikan WhatsApp Universal (Ikon Bulat Saja) -->
+          <div class="flex justify-center">
+            <button onclick="shareWhatsApp()" aria-label="Bagikan ke WhatsApp" class="w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-royalObsidian flex items-center justify-center shadow-lg shadow-emerald-500/30 transition-all cursor-pointer">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.923 9.923 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.274c-.245.691-1.426 1.321-1.976 1.404-.506.076-1.146.108-1.849-.115-.427-.135-.974-.316-1.676-.619-2.948-1.273-4.873-4.242-5.02-4.438-.147-.196-1.199-1.595-1.199-3.043 0-1.448.759-2.16 1.028-2.454.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.589.833 2.036.906 2.183.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.637 2.037 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.402z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       5. BOTTOM NAVIGATION BAR KHUSUS HP (MOBILE DOCK)
+  ========================================================== -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-royalObsidian/95 backdrop-blur-lg border-t border-goldRoyal/25 px-3 py-2 flex items-center justify-around">
+    <a href="#sorotan" class="flex flex-col items-center gap-0.5 text-stone-300 hover:text-goldRoyal py-1 px-2">
+      <i data-lucide="sparkles" class="w-4 h-4 text-goldRoyal"></i>
+      <span class="text-[10px] font-medium">Kreasi</span>
+    </a>
+    <a href="#jadwal" class="flex flex-col items-center gap-0.5 text-stone-300 hover:text-goldRoyal py-1 px-2">
+      <i data-lucide="clock" class="w-4 h-4 text-goldRoyal"></i>
+      <span class="text-[10px] font-medium">Jadwal</span>
+    </a>
+    <a href="#galeri" class="flex flex-col items-center gap-0.5 text-stone-300 hover:text-goldRoyal py-1 px-2">
+      <i data-lucide="images" class="w-4 h-4 text-goldRoyal"></i>
+      <span class="text-[10px] font-medium">Galeri</span>
+    </a>
+    <a href="#lokasi" class="flex flex-col items-center gap-0.5 text-stone-300 hover:text-goldRoyal py-1 px-2">
+      <i data-lucide="map-pin" class="w-4 h-4 text-goldRoyal"></i>
+      <span class="text-[10px] font-medium">Lokasi</span>
+    </a>
+    <button onclick="shareWhatsApp()" aria-label="Bagikan ke WhatsApp" class="flex flex-col items-center gap-0.5 text-emerald-400 py-1 px-2 cursor-pointer">
+      <i data-lucide="share-2" class="w-4 h-4"></i>
+      <span class="text-[10px] font-medium">Bagikan</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       6. LIGHTBOX PREVIEW GALERI FOTO
+  ========================================================== -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="max-w-lg w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-11 right-0 w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Preview Dokumentasi" class="w-full rounded-2xl border border-goldRoyal/40 shadow-2xl">
+      <p id="lightbox-caption" class="text-center text-xs sm:text-sm text-goldChampagne font-medium mt-3"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. JAVASCRIPT INTERAKTIF
+  ========================================================== -->
+  <script>
+    lucide.createIcons();
+
+    const audio = document.getElementById('bg-music');
+    const musicIcon = document.getElementById('music-icon');
+    let isPlaying = false;
+
+    // Buka Sampul Undangan + Konfeti Emas + Putar Musik
+    function openInvitation() {
+      const cover = document.getElementById('cover-overlay');
+      const body = document.getElementById('main-body');
+      cover.classList.add('opened');
+      body.classList.remove('overflow-hidden');
+
+      // Putar musik otomatis saat interaksi klik pertama
+      audio.play().then(() => {
+        isPlaying = true;
+        musicIcon.classList.add('animate-spin-slow');
+      }).catch(() => {
+        isPlaying = false;
+        musicIcon.classList.remove('animate-spin-slow');
+      });
+
+      // Efek Konfeti Royal Gold & Emerald
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors: ['#D4AF37', '#F7E7B4', '#10B981', '#FFFFFF']
+        });
+      }
+    }
+
+    // Kontrol Putar / Jeda Musik
+    function toggleMusic() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicIcon.classList.remove('animate-spin-slow');
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicIcon.classList.add('animate-spin-slow');
+        });
+      }
+    }
+
+    // Efek Spotlight Kursor pada Kartu
+    document.querySelectorAll('.spotlight-box').forEach(box => {
+      box.addEventListener('mousemove', e => {
+        const rect = box.getBoundingClientRect();
+        box.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        box.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Hitung Mundur (Countdown Timer)
+    const cdBox = document.getElementById('countdown-box');
+    const targetDate = new Date(cdBox.getAttribute('data-target')).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Simpan Pengingat Kalender (.ics)
+    function downloadICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//YAMUT Karang Iyuh//Haflah Santri//ID',
+        'BEGIN:VEVENT',
+        'DTSTART:20260620T123000Z',
+        'DTEND:20260620T163000Z',
+        'SUMMARY:Haflah Kubro & Malam Kreasi Santri YAMUT',
+        'DESCRIPTION:Undangan Haflah Akhirussanah & Samen Santri & Santriyyah Yayasan Madarisul Ulum Tafsiriyyah (YAMUT).',
+        'LOCATION:Kp. Karang Iyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Haflah-Santri-YAMUT.ics';
+      link.click();
+    }
+
+    // Bagikan ke WhatsApp Universal
+    function shareWhatsApp() {
+      const pageUrl = window.location.href;
+      const text = `Assalamu'alaikum Wr. Wb.\n\nMari hadiri dan meriahkan *Imtihan atau Pentas Seni & Malam Kreasi Santri & Santriyyah YAMUT* (Yayasan Madarisul Ulum Tafsiriyyah) di Kp. Karang Iyuh, Rajamandala, Rajapolah.\n\nInfo lengkap, jadwal acara & peta lokasi:\n${pageUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Lightbox Galeri
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // Animasi Reveal saat Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
